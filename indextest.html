@@ -3,45 +3,349 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Test Apps Script POST</title>
+  <title>Community Support Database</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fb;
+      color: #1d2433;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(120deg, #1b4a7f, #2a7fb0);
+      color: #fff;
+      padding: 32px 16px 48px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin-bottom: 8px;
+      font-size: 2.2rem;
+    }
+
+    header p {
+      margin: 0 auto;
+      max-width: 720px;
+      line-height: 1.5;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: -24px auto 48px;
+      padding: 0 16px;
+      display: grid;
+      gap: 24px;
+    }
+
+    section {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(23, 38, 62, 0.08);
+    }
+
+    section h2 {
+      margin-top: 0;
+      color: #1b4a7f;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .card {
+      border: 1px solid #e4e8f1;
+      border-radius: 12px;
+      padding: 16px;
+      background: #f9fbff;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e0efff;
+      color: #1b4a7f;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid #e4e8f1;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: #f1f5fb;
+      color: #1b4a7f;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+      color: #4a5568;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #d5dceb;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+      grid-column: 1 / -1;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    button {
+      background: #1b4a7f;
+      color: #fff;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #163c66;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      color: #6b7280;
+      font-size: 0.85rem;
+    }
+  </style>
 </head>
 <body>
-  <h1>Test Google Apps Script POST</h1>
-  <form id="test-form">
-    <input type="text" id="name" placeholder="Name" required />
-    <input type="email" id="email" placeholder="Email" required />
-    <button type="submit">Send</button>
-  </form>
+  <header>
+    <h1>Community Support Database</h1>
+    <p>
+      The Nation's Trade Community Services Support &amp; Safety Initiative provides a centralized, nonprofit
+      support database modeled after United Way-level service coordination. This dashboard summarizes
+      current programs, safety protocols, and intake workflows to ensure every household has clear access
+      to reliable help.
+    </p>
+  </header>
 
-  <p id="response"></p>
+  <main>
+    <section>
+      <h2>Service Portfolio Snapshot</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="badge">Stabilization</span>
+          <h3>Emergency Assistance</h3>
+          <p>Rent, utilities, and rapid response support with 24-hour triage coverage.</p>
+          <ul>
+            <li>Average response time: 6 hours</li>
+            <li>Funding partners: 42</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge">Opportunity</span>
+          <h3>Workforce Readiness</h3>
+          <p>Certification pathways, career navigation, and training stipends.</p>
+          <ul>
+            <li>Active cohorts: 18</li>
+            <li>Placement rate: 79%</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge">Wellbeing</span>
+          <h3>Community Health</h3>
+          <p>Mobile clinics, behavioral health navigation, and food security services.</p>
+          <ul>
+            <li>Partner clinics: 27</li>
+            <li>Food distributions: 6 weekly</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge">Safety</span>
+          <h3>Safety &amp; Stability</h3>
+          <p>Crisis response, safe housing navigation, and trauma-informed advocacy.</p>
+          <ul>
+            <li>Safety planning: 100% of intakes</li>
+            <li>Warm handoffs: 95%</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-  <script>
-    const form = document.getElementById('test-form');
-    const responseEl = document.getElementById('response');
+    <section>
+      <h2>Provider Directory</h2>
+      <table aria-label="Provider directory">
+        <thead>
+          <tr>
+            <th>Provider</th>
+            <th>Primary Services</th>
+            <th>Coverage</th>
+            <th>Contact Window</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Harborline Family Services</td>
+            <td>Emergency housing, case management</td>
+            <td>North &amp; East Region</td>
+            <td>7:00 AM - 10:00 PM</td>
+          </tr>
+          <tr>
+            <td>TradesBridge Workforce Center</td>
+            <td>Apprenticeships, certifications</td>
+            <td>Statewide</td>
+            <td>8:30 AM - 6:00 PM</td>
+          </tr>
+          <tr>
+            <td>Blue Lake Community Health</td>
+            <td>Primary care, behavioral health</td>
+            <td>Metro Area</td>
+            <td>24/7 Nurse Line</td>
+          </tr>
+          <tr>
+            <td>SafePath Advocacy Network</td>
+            <td>Safety planning, legal advocacy</td>
+            <td>Regional</td>
+            <td>24/7 Hotline</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
+    <section>
+      <h2>Unified Intake Form</h2>
+      <p>Use this intake to initiate a coordinated response. All requests receive a confirmation within 24 hours.</p>
+      <form>
+        <div>
+          <label for="client-name">Client Name</label>
+          <input id="client-name" type="text" placeholder="Full name" required>
+        </div>
+        <div>
+          <label for="client-phone">Phone</label>
+          <input id="client-phone" type="tel" placeholder="(555) 123-4567" required>
+        </div>
+        <div>
+          <label for="client-email">Email</label>
+          <input id="client-email" type="email" placeholder="name@email.org" required>
+        </div>
+        <div>
+          <label for="priority">Priority Level</label>
+          <select id="priority" required>
+            <option value="">Select priority</option>
+            <option>Immediate (0-24 hrs)</option>
+            <option>Urgent (24-72 hrs)</option>
+            <option>Routine (3-7 days)</option>
+          </select>
+        </div>
+        <div>
+          <label for="service">Primary Service Need</label>
+          <select id="service" required>
+            <option value="">Select service</option>
+            <option>Housing Stability</option>
+            <option>Utility Assistance</option>
+            <option>Workforce Training</option>
+            <option>Health &amp; Wellness</option>
+            <option>Safety Planning</option>
+          </select>
+        </div>
+        <div>
+          <label for="region">Region</label>
+          <select id="region" required>
+            <option value="">Select region</option>
+            <option>North</option>
+            <option>South</option>
+            <option>East</option>
+            <option>West</option>
+            <option>Central</option>
+          </select>
+        </div>
+        <div class="full-width">
+          <label for="notes">Notes &amp; Safety Considerations</label>
+          <textarea id="notes" placeholder="Include accessibility needs, safety risks, or language requests."></textarea>
+        </div>
+        <div class="full-width">
+          <button type="submit">Submit Intake</button>
+        </div>
+      </form>
+    </section>
 
-      const name = document.getElementById('name').value.trim();
-      const email = document.getElementById('email').value.trim();
+    <section>
+      <h2>Safety Protocols</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Immediate Safety Review</h3>
+          <ul>
+            <li>Screen for imminent risk and confirm safe contact preferences.</li>
+            <li>Activate partner hotline handoff within 15 minutes.</li>
+            <li>Document consent and confidentiality requirements.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Data Stewardship</h3>
+          <ul>
+            <li>Encrypted client records with role-based access.</li>
+            <li>Weekly audits for compliance and record accuracy.</li>
+            <li>Retention policies aligned with nonprofit best practices.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Follow-Up Cadence</h3>
+          <ul>
+            <li>24-hour confirmation of service connection.</li>
+            <li>72-hour progress check for urgent cases.</li>
+            <li>30-day outcome review and client satisfaction check-in.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
 
-      const scriptURL = "https://script.googleusercontent.com/macros/echo?user_content_key=AehSKLjdsnfvgOR0pqP6rEzFwKTLf9UxEovUXA7dFqawcVVyTMDcT-6_fPlvUDjCraE2gBPvyJlerGv5u5Y0NHs7r4rJMVKFU8cQ9KafTcc70AqRErIzCz_6HXLlbr9jWxmrTq8rXXvriLP4f6epJSGa_BADzujwRjYcaL8Ypo_8rQn3C5WJITultfeR1Q1xhErNgNhNiPQHTWrsz99SpHQZDHmAcS3YsNiTkLm7Dxn-FNuyJHqrH1mOa81_zhgKau0gFmDmAwOzq2Tbm2WVwiYuKvhHLXsgfg&lib=MZntzkHAjwncx8siTW2fKkzuikwMA3wEd"; // <-- replace with your Apps Script URL
-
-      try {
-        const res = await fetch(scriptURL, {
-          method: "POST",
-          body: JSON.stringify({ name, email }),
-          headers: { "Content-Type": "application/json" }
-        });
-
-        const data = await res.json();
-        responseEl.textContent = "Response: " + JSON.stringify(data);
-      } catch (err) {
-        responseEl.textContent = "Error: " + err;
-        console.error(err);
-      }
-    });
-  </script>
+  <footer>
+    Community Support Database &middot; Coordinated by the Nation's Trade Community Services Support &amp; Safety Initiative
+  </footer>
 </body>
 </html>
-
